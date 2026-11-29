@@ -76,6 +76,7 @@ const menu = {
 function components(mode: ThemeMode): ThemeConfig["components"] {
   const isDark = mode === "dark";
   const c = isDark ? dark : light;
+  const focusRing = isDark ? "0 0 0 3px rgba(181, 124, 253, 0.22)" : "0 0 0 3px rgba(108, 37, 242, 0.12)";
 
   return {
     Layout: {
@@ -119,22 +120,44 @@ function components(mode: ThemeMode): ThemeConfig["components"] {
       colorBgContainer: c.surface,
     },
     Form: {
-      itemMarginBottom: 22,
-      verticalLabelPadding: "0 0 8px",
+      itemMarginBottom: 20,
+      verticalLabelPadding: "0 0 6px",
       labelRequiredMarkColor: palette.error,
-      labelColor: c.text,
+      labelColor: c.textMuted,
+      labelFontSize: 13,
+      labelHeight: 30,
     },
     Input: {
       paddingBlock: 8,
       paddingInline: 12,
-      activeShadow: isDark ? "0 0 0 3px rgba(181, 124, 253, 0.22)" : "0 0 0 3px rgba(108, 37, 242, 0.12)",
+      activeShadow: focusRing,
       hoverBorderColor: c.borderStrong,
       activeBorderColor: c.accent,
+      activeBg: c.surface,
+      hoverBg: c.surface,
+    },
+    InputNumber: {
+      activeShadow: focusRing,
+      hoverBorderColor: c.borderStrong,
+      activeBorderColor: c.accent,
+      activeBg: c.surface,
+      hoverBg: c.surface,
+    },
+    DatePicker: {
+      activeShadow: focusRing,
+      hoverBorderColor: c.borderStrong,
+      activeBorderColor: c.accent,
+      activeBg: c.surface,
+      hoverBg: c.surface,
     },
     Select: {
       activeOutlineColor: isDark ? "rgba(181, 124, 253, 0.22)" : "rgba(108, 37, 242, 0.12)",
+      activeBorderColor: c.accent,
+      hoverBorderColor: c.borderStrong,
       optionSelectedBg: isDark ? "rgba(181, 124, 253, 0.16)" : palette.purple[50],
+      optionSelectedFontWeight: 500,
       optionActiveBg: c.hover,
+      optionPadding: "7px 12px",
     },
     Table: {
       cellPaddingBlock: 13,

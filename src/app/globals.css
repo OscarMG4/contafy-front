@@ -307,10 +307,178 @@ a {
   margin-top: 20px !important;
 }
 
-/* Formularios */
+/*
+ * Formularios — minimal y moderno. Solo estilo: no altera el orden ni la distribución de los campos.
+ * Rótulos discretos, campos con fondo suave que se aclara al enfocar y anillo de foco de marca.
+ */
 .ant-form-item-label > label {
   height: auto !important;
   font-weight: 500;
+  letter-spacing: 0.005em;
+}
+
+/* Marca de obligatorio: punto discreto después del rótulo en lugar del asterisco antes */
+.ant-form-item-label > label.ant-form-item-required:not(.ant-form-item-required-mark-optional)::before {
+  display: none !important;
+}
+
+.ant-form-item-label > label.ant-form-item-required:not(.ant-form-item-required-mark-optional)::after {
+  content: "" !important;
+  display: inline-block !important;
+  visibility: visible !important;
+  width: 5px;
+  height: 5px;
+  margin-inline: 6px 0 !important;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cf-accent) 70%, transparent);
+  vertical-align: middle;
+}
+
+/* Campos: fondo apenas tintado en reposo, superficie limpia al pasar o enfocar */
+.ant-form .ant-input-outlined,
+.ant-form .ant-input-number-outlined,
+.ant-form .ant-picker-outlined,
+.ant-form .ant-select-outlined:not(.ant-select-customize-input) .ant-select-selector,
+.ant-form .ant-select-outlined.ant-select {
+  background-color: var(--cf-surface-muted);
+  transition:
+    background-color 0.18s var(--cf-ease),
+    border-color 0.18s var(--cf-ease),
+    box-shadow 0.18s var(--cf-ease) !important;
+}
+
+.ant-form .ant-input-outlined:hover,
+.ant-form .ant-input-outlined:focus-within,
+.ant-form .ant-input-number-outlined:hover,
+.ant-form .ant-input-number-outlined:focus-within,
+.ant-form .ant-picker-outlined:hover,
+.ant-form .ant-picker-outlined.ant-picker-focused,
+.ant-form .ant-select-outlined:hover .ant-select-selector,
+.ant-form .ant-select-outlined.ant-select-focused .ant-select-selector,
+.ant-form .ant-select-outlined.ant-select:hover,
+.ant-form .ant-select-outlined.ant-select-focused {
+  background-color: var(--cf-surface);
+}
+
+/* Iconos de prefijo apagados; toman el acento al enfocar */
+.ant-form .ant-input-prefix,
+.ant-form .ant-input-number-prefix {
+  color: var(--cf-text-subtle);
+  margin-inline-end: 8px;
+  transition: color 0.18s var(--cf-ease);
+}
+
+.ant-form .ant-input-affix-wrapper:focus-within .ant-input-prefix,
+.ant-form .ant-input-number-affix-wrapper:focus-within .ant-input-number-prefix {
+  color: var(--cf-accent);
+}
+
+.ant-form input::placeholder,
+.ant-form textarea::placeholder,
+.ant-form .ant-select-selection-placeholder,
+.ant-form .ant-select-placeholder {
+  color: var(--cf-text-subtle) !important;
+}
+
+/* Solo lectura (calculados por el sistema): sin borde de edición, se leen como dato */
+.ant-form .ant-input[readonly],
+.ant-form .ant-input-affix-wrapper:has(> input[readonly]) {
+  background-color: transparent !important;
+  border-style: dashed;
+  border-color: var(--cf-border) !important;
+  box-shadow: none !important;
+  color: var(--cf-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Deshabilitados: más planos, sin competir con los editables */
+.ant-form .ant-input-disabled,
+.ant-form .ant-input-affix-wrapper-disabled,
+.ant-form .ant-input-number-disabled,
+.ant-form .ant-picker-disabled,
+.ant-form .ant-select-disabled .ant-select-selector,
+.ant-form .ant-select-disabled.ant-select {
+  background-color: var(--cf-surface-hover) !important;
+  border-color: var(--cf-border-soft) !important;
+  color: var(--cf-text-muted) !important;
+}
+
+/* Montos y números alineados en columnas */
+.ant-form .ant-input-number-input,
+.ant-form .ant-picker-input > input {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grupos compactos (serie + número, doc + nombre): el foco no se corta entre piezas */
+.ant-form .ant-space-compact > *:focus-within {
+  z-index: 2;
+}
+
+/* Errores de validación: mensaje pequeño y suave, aparece con un leve desplazamiento */
+.ant-form .ant-form-item-explain {
+  font-size: 12px;
+  line-height: 1.5;
+  padding-top: 4px;
+}
+
+.ant-form .ant-form-item-explain-error {
+  animation: cfFieldMsgIn 0.2s var(--cf-ease-out) both;
+}
+
+.ant-form .ant-form-item-has-error .ant-input-outlined,
+.ant-form .ant-form-item-has-error .ant-input-number-outlined,
+.ant-form .ant-form-item-has-error .ant-picker-outlined,
+.ant-form .ant-form-item-has-error .ant-select-outlined .ant-select-selector,
+.ant-form .ant-form-item-has-error .ant-select-outlined.ant-select {
+  background-color: color-mix(in srgb, var(--ant-color-error) 4%, var(--cf-surface)) !important;
+}
+
+.ant-form .ant-form-item-extra {
+  font-size: 12px;
+  color: var(--cf-text-subtle);
+  padding-top: 4px;
+}
+
+@keyframes cfFieldMsgIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Formularios densos (comprobante de compra, size="small"): rótulos a la derecha y más aire vertical */
+.ant-form-small.ant-form-horizontal .ant-form-item {
+  margin-bottom: 10px;
+}
+
+.ant-form-small.ant-form-horizontal .ant-form-item-label {
+  text-align: end;
+  padding-inline-end: 12px;
+}
+
+.ant-form-small.ant-form-horizontal .ant-form-item-label > label {
+  font-size: 12.5px;
+}
+
+.ant-form-small .ant-input,
+.ant-form-small .ant-input-affix-wrapper,
+.ant-form-small .ant-input-number,
+.ant-form-small .ant-picker,
+.ant-form-small .ant-select-selector,
+.ant-form-small .ant-select.ant-select-sm {
+  border-radius: 6px !important;
+}
+
+/* Checkboxes y radios con transición suave */
+.ant-checkbox-inner,
+.ant-radio-inner {
+  transition:
+    background-color 0.18s var(--cf-ease),
+    border-color 0.18s var(--cf-ease) !important;
 }
 
 /* Tags con aire; los de estado llevan un punto de color */
@@ -370,14 +538,25 @@ a {
 
 .ant-drawer .ant-drawer-header {
   padding: 20px 28px !important;
+  border-bottom-color: var(--cf-border-soft) !important;
+}
+
+.ant-drawer .ant-drawer-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 .ant-drawer .ant-drawer-body {
-  padding: 28px !important;
+  padding: 24px 28px 28px !important;
 }
 
+/* Pie del drawer fijo con leve desvanecido: las acciones siempre visibles sobre el contenido */
 .ant-drawer .ant-drawer-footer {
-  padding: 16px 28px !important;
+  padding: 14px 28px !important;
+  border-top-color: var(--cf-border-soft) !important;
+  background: color-mix(in srgb, var(--cf-surface) 92%, transparent);
+  backdrop-filter: blur(6px);
 }
 
 @keyframes cfDrawerIn {
@@ -392,8 +571,15 @@ a {
 }
 
 /* Modales */
+.ant-modal .ant-modal-title {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 .ant-modal .ant-modal-footer {
   margin-top: 24px !important;
+  padding-top: 16px;
+  border-top: 1px solid var(--cf-border-soft);
 }
 
 .ant-modal .ant-modal-footer .ant-btn + .ant-btn {
